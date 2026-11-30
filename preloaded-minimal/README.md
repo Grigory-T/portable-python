@@ -4,9 +4,9 @@ Prepare on an online Windows x64 machine. Run on an offline Windows x64 machine.
 
 ## Online machine
 
-Start with `prepare.py`, `pyproject.toml`, and `START.bat` together in a local
-folder. Both `bundle/` and `bundle.tmp/` must be absent. Edit
-`[project].dependencies` first if needed.
+Start with `prepare.py`, `pyproject.toml`, `requirements.txt`, and
+`START.bat` together in a local folder. Both `bundle/` and `bundle.tmp/`
+must be absent.
 
 In PowerShell, change to that folder and run with Python 3.11 or newer.
 
@@ -18,8 +18,10 @@ python prepare.py
 Preparation downloads CPython using the Windows system `curl.exe` and
 Windows certificate validation. Revocation checks are best effort if
 revocation information is unavailable. It verifies the ZIP against the SHA-256 in
-`pyproject.toml`, creates `bundle/runtime/` automatically, and installs wheels
-there using bundled pip.
+`pyproject.toml` and creates `bundle/runtime/` automatically. Bundled pip
+installs the wheels pinned in `requirements.txt` and checks their SHA-256 hashes.
+When changing dependencies, update the versions and reviewed Windows wheel
+hashes for both direct and transitive packages.
 
 Add `application/__init__.py` and `application/__main__.py` to `bundle/`.
 Add any required `input/`, `workings/`, and `output/` directories. Test with
@@ -32,8 +34,7 @@ certutil -hashfile Transfer.zip SHA256
 ```
 
 If preparation fails, remove the leftover `bundle.tmp/` before retrying.
-Move an existing `bundle/` aside before preparing again. Transitive versions
-can change between preparations.
+Move an existing `bundle/` aside before preparing again.
 
 ## Offline machine
 

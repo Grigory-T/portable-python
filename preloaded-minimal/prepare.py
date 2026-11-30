@@ -15,7 +15,7 @@ if stage.exists() or bundle.exists():
 config = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
 version = config["tool"]["preloaded"]["python"]
 expected = config["tool"]["preloaded"]["sha256"]
-dependencies = config["project"]["dependencies"]
+requirements = Path("requirements.txt").resolve(strict=True)
 
 url = f"https://www.python.org/ftp/python/{version}/python-{version}-amd64.zip"
 curl = Path(os.environ["SystemRoot"]) / "System32/curl.exe"
@@ -30,13 +30,13 @@ stage.mkdir()
 with ZipFile(BytesIO(data)) as archive:
     archive.extractall(stage / "runtime")
 python = (stage / "runtime/python.exe").resolve()
-if dependencies:
-    subprocess.check_call(
-        [
-            python, "-I", "-m", "pip", "--isolated", "install",
-            "--only-binary=:all:", "--no-user", "--no-cache-dir", *dependencies,
-        ],
-        env={**os.environ, "PIP_CONFIG_FILE": os.devnull},
-    )
+subprocess.check_call(
+    [
+        python, "-I", "-m", "pip", "--isolated", "install",
+        "--only-binary=:all:", "--require-hashes", "--ignore-installed",
+        "--no-user", "--no-cache-dir", "-r", requirements,
+    ],
+    env={**os.environ, "PIP_CONFIG_FILE": os.devnull},
+)
 shutil.copy("START.bat", stage)
 stage.rename(bundle)
