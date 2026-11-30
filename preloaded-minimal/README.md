@@ -15,7 +15,8 @@ Set-Location 'C:\path\to\preloaded-minimal'
 python prepare.py
 ```
 
-Preparation verifies the official CPython ZIP against the SHA-256 in
+Preparation downloads CPython using the Windows system `curl.exe` and
+Windows certificate validation. It verifies the ZIP against the SHA-256 in
 `pyproject.toml`, creates `bundle/runtime/` automatically, and installs wheels
 there using bundled pip.
 

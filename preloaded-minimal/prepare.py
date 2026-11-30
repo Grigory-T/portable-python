@@ -5,7 +5,6 @@ import subprocess
 import tomllib
 from io import BytesIO
 from pathlib import Path
-from urllib.request import urlopen
 from zipfile import ZipFile
 
 stage = Path("bundle.tmp")
@@ -19,8 +18,11 @@ expected = config["tool"]["preloaded"]["sha256"]
 dependencies = config["project"]["dependencies"]
 
 url = f"https://www.python.org/ftp/python/{version}/python-{version}-amd64.zip"
-with urlopen(url) as response:
-    data = response.read()
+curl = Path(os.environ["SystemRoot"]) / "System32/curl.exe"
+data = subprocess.check_output([
+    curl, "--disable", "--fail", "--silent", "--show-error",
+    "--location", "--proto", "=https", url,
+])
 if hashlib.sha256(data).hexdigest() != expected:
     raise ValueError("CPython SHA-256 mismatch")
 
