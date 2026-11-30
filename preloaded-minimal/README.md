@@ -1,0 +1,33 @@
+# Portable Python — Preloaded Minimal
+
+Prepare on an online Windows x64 machine. Run on an offline Windows x64 machine.
+
+## Online machine
+
+In this folder, run `python prepare.py` with Python 3.11 or newer. Edit
+`[project].dependencies` first if needed. Preparation verifies the official
+CPython ZIP against the SHA-256 in `pyproject.toml` and installs wheels into
+`bundle/runtime/` using bundled pip.
+
+Add `application/__init__.py` and `application/__main__.py` to `bundle/`.
+Add any required `input/`, `workings/`, and `output/` directories. Test with
+`bundle\START.bat`. ZIP the **contents** of `bundle/` as `Transfer.zip`, with
+`START.bat` at the archive root. Transfer the ZIP and send its SHA-256 through
+a separate trusted channel.
+
+```cmd
+certutil -hashfile Transfer.zip SHA256
+```
+
+If preparation fails, remove the leftover `bundle.tmp/` before retrying.
+Move an existing `bundle/` aside before preparing again. Transitive versions
+can change between preparations.
+
+## Offline machine
+
+Run the same `certutil` command and compare the SHA-256 before extracting.
+Extract into a fresh local folder and run `START.bat`. Every launch runs
+the app with the bundled Python. Installation happens during online preparation.
+
+For a standalone script, run `runtime\python.exe -E -s -B path\to\script.py`
+from the extracted folder.

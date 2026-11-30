@@ -13,3 +13,6 @@ uv.lock
 !.env.example
 /preloaded/bundle/
 /preloaded/.prepare-*/
+/preloaded-minimal/bundle/
+/preloaded-minimal/bundle.tmp/
+/preloaded-minimal/Transfer.zip
