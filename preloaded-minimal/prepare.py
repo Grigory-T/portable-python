@@ -21,7 +21,7 @@ url = f"https://www.python.org/ftp/python/{version}/python-{version}-amd64.zip"
 curl = Path(os.environ["SystemRoot"]) / "System32/curl.exe"
 data = subprocess.check_output([
     curl, "--disable", "--fail", "--silent", "--show-error",
-    "--location", "--proto", "=https", url,
+    "--location", "--proto", "=https", "--ssl-revoke-best-effort", url,
 ])
 if hashlib.sha256(data).hexdigest() != expected:
     raise ValueError("CPython SHA-256 mismatch")
