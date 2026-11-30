@@ -4,10 +4,20 @@ Prepare on an online Windows x64 machine. Run on an offline Windows x64 machine.
 
 ## Online machine
 
-In this folder, run `python prepare.py` with Python 3.11 or newer. Edit
-`[project].dependencies` first if needed. Preparation verifies the official
-CPython ZIP against the SHA-256 in `pyproject.toml` and installs wheels into
-`bundle/runtime/` using bundled pip.
+Start with `prepare.py`, `pyproject.toml`, and `START.bat` together in a local
+folder. Both `bundle/` and `bundle.tmp/` must be absent. Edit
+`[project].dependencies` first if needed.
+
+In PowerShell, change to that folder and run with Python 3.11 or newer.
+
+```powershell
+Set-Location 'C:\path\to\preloaded-minimal'
+python prepare.py
+```
+
+Preparation verifies the official CPython ZIP against the SHA-256 in
+`pyproject.toml`, creates `bundle/runtime/` automatically, and installs wheels
+there using bundled pip.
 
 Add `application/__init__.py` and `application/__main__.py` to `bundle/`.
 Add any required `input/`, `workings/`, and `output/` directories. Test with
