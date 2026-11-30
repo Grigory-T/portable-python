@@ -39,7 +39,9 @@ can change between preparations.
 
 Run the same `certutil` command and compare the SHA-256 before extracting.
 Extract into a fresh local folder and run `START.bat`. Every launch runs
-the app with the bundled Python. Installation happens during online preparation.
+the app with the bundled Python. After the app exits, the launcher waits for
+a keypress so you can review its output. Installation happens during online
+preparation.
 
 For a standalone script, run `runtime\python.exe -E -s -B path\to\script.py`
 from the extracted folder.
