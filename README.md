@@ -245,12 +245,6 @@ python scripts/build.py
 
 This deterministic, network-free build checks the explicit source allowlist,
 TOML, Python/notebook syntax and PowerShell syntax, then creates three starter ZIPs
-under `dist/`. Each includes LICENSE and THIRD_PARTY.md. CI additionally runs
+under `dist/`. Each includes `THIRD_PARTY.md`. CI additionally runs
 fresh Windows setup/application/kernel acceptance, using only upstream Internet
 downloads. See [testing](docs/TESTING.md).
-
-## License
-
-Original project code: **[MIT](LICENSE)**. Downloaded components keep their own
-licenses; see [third-party review](THIRD_PARTY.md). There are no bundled third-
-party binaries in the source repository or these release ZIPs.

@@ -192,9 +192,7 @@ try {
     $archive = Join-Path $work 'uv.zip'
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     $downloads = @(Save-VerifiedDownload $uvUrl $archive $pins['uv-archive-sha256'] 'uv-x86_64-pc-windows-msvc.zip')
-    $launcherLicense = Get-Item -LiteralPath (Join-Path $Root 'LICENSE') -Force
-    Assert-NotLinked $launcherLicense
-    $notices = @('Portable Python launcher (MIT)', [IO.File]::ReadAllText($launcherLicense.FullName, $Utf8))
+    $notices = @()
     foreach ($license in @('mit', 'apache')) {
         $upstreamFile = "LICENSE-$($license.ToUpperInvariant())"
         $licenseUrl = "https://raw.githubusercontent.com/astral-sh/uv/$uvVersion/$upstreamFile"

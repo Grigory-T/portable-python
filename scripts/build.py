@@ -113,7 +113,6 @@ def build(profile, output):
     output.mkdir(parents=True, exist_ok=True)
     destination = output / f"{prefix}-{version}-windows-x86_64.zip"
     entries = [(name, ROOT / profile / name) for name in files]
-    entries.append(("LICENSE", ROOT / "LICENSE"))
     if profile == "jupyterlab":
         entries.append(("THIRD_PARTY.md", ROOT / "THIRD_PARTY.md"))
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:

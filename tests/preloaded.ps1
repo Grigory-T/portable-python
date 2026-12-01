@@ -344,9 +344,10 @@ try {
             throw 'Transfer ZIP does not match the reviewed flat layout, including empty project folders.'
         }
         $notices = [IO.File]::ReadAllText((Join-Path $target 'runtime\BUNDLE-LICENSES.txt'))
-        if ($notices -notmatch 'Portable Python launcher \(MIT\)' -or
+        if ($notices -notmatch '(?m)^uv \S+ - LICENSE-MIT$' -or
+            $notices -notmatch '(?m)^uv \S+ - LICENSE-APACHE$' -or
             $notices -notmatch 'Astral Software Inc\.' -or $notices -notmatch 'Apache License') {
-            throw 'Transferred launcher and uv license notices are incomplete.'
+            throw 'Transferred uv license notices are incomplete.'
         }
         if ($BlockNetwork) {
             foreach ($exe in @('runtime\uv.exe', 'runtime\python.exe', '.venv\Scripts\python.exe')) {

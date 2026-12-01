@@ -1,8 +1,5 @@
 # Third-party components
 
-The MIT license covers this launcher's source, not the application or the
-third-party binaries and packages downloaded on first START.
-
 - [uv 0.13.10](https://github.com/astral-sh/uv/tree/0.13.10#license):
   Apache-2.0 OR MIT.
 - [CPython 3.15.2](https://docs.python.org/3.15/license.html):

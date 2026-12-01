@@ -1,8 +1,7 @@
 # Third-party components — Preloaded
 
-The MIT license covers the original bootstrap, not downloaded dependencies or
-your application. The starter ZIP contains only source and notices. SETUP
-downloads the components below into the prepared folder for the Transfer ZIP.
+The starter ZIP contains only source and notices. SETUP downloads the
+components below into the prepared folder for the Transfer ZIP.
 
 | Component | Default | License / source |
 |---|---|---|

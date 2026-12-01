@@ -8,8 +8,8 @@ Build machine: Python 3.11+ and PowerShell (`pwsh` or `powershell.exe`).
 python scripts/build.py
 ```
 
-The builder makes three deterministic starter ZIPs, including MIT and third-party
-notices. It uses an explicit file allowlist; no venv, runtime, cache, lock, saved
+The builder makes three deterministic starter ZIPs with third-party notices.
+It uses an explicit file allowlist; no venv, runtime, cache, lock, saved
 notebook output, hidden user configuration or existing git history is included.
 It does not download or execute uv/CPython. SHA-256 is printed for release notes.
 

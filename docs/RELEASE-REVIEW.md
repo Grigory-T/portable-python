@@ -36,10 +36,9 @@ certification or comprehensive legal audit.
 - Official PyPI metadata check of the 90 resolved Windows notebook packages:
   zero active listed advisories at review time. Metadata can be incomplete and
   changes over time. This result does not cover arbitrary user-added packages.
-- Basic upstream/license metadata review: original source remains MIT;
-  downloaded binaries/packages keep their own terms. Some package metadata has
-  missing/incomplete license fields; do not treat it as a full redistribution
-  clearance for a prepared runtime/environment.
+- Basic upstream/license metadata review of downloaded binaries/packages.
+  Some package metadata had missing or incomplete license fields. A prepared
+  environment requires a separate review before redistribution.
 
 Automated server acceptance deliberately used no browser. Normal START requests
 automatic browser opening; verify that interaction on the user's own desktop.

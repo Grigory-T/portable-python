@@ -1,9 +1,5 @@
 # Third-party components
 
-The MIT license in this repository covers the original launchers, examples,
-tests, build script, and documentation. It does **not** relicense downloaded
-software or users' applications/notebooks.
-
 The release ZIPs contain only this project's text source and notices. They do
 not redistribute uv executables, CPython archives, wheels, or a prepared venv.
 Those components are fetched directly from upstream during setup.
@@ -20,10 +16,7 @@ JupyterLab's Python dependencies and bundled frontend assets have their own
 licenses. The installed distributions carry their license metadata/notices;
 preserve them. Extra user-selected libraries may use different licenses.
 
-Basic review: these upstream licenses do not require changing this independent
-MIT-licensed bootstrap to their license merely because it downloads and runs
-them. This is a limited source/metadata check, not a legal opinion or an audit
-of every transitive package. If you redistribute a **prepared** runtime or
-environment, perform a separate component/license review, retain all required
-notices, and satisfy any applicable source/offering obligations. Do not assume
+If you redistribute a **prepared** runtime or environment, perform a separate
+component/license review, retain all required notices, and satisfy any
+applicable source/offering obligations. Do not assume
 that downloading a package from PyPI makes its license permissive.
